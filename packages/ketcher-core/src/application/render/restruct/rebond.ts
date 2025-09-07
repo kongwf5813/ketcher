@@ -615,6 +615,16 @@ function getBondPath(
             isSnapping,
           );
           break;
+        case Bond.PATTERN.STEREO.BOLD:
+          path = getBondSingleBoldPath(
+            render,
+            hb1,
+            hb2,
+            bond,
+            struct,
+            isSnapping,
+          );
+          break;
         default:
           path = draw.bondSingle(
             render.paper,
@@ -786,6 +796,36 @@ function getBondSingleUpPath(
     a,
     b2,
     b3,
+    options,
+    isSnapping,
+    getStereoBondColor(options, bond, struct),
+  );
+}
+
+function getBondSingleBoldPath(
+  render: Render,
+  hb1: HalfBond,
+  hb2: HalfBond,
+  bond: ReBond,
+  struct: Struct,
+  isSnapping: boolean,
+) {
+  // eslint-disable-line max-params
+  const a = hb1.p;
+  const b = hb2.p;
+  const n = hb1.norm;
+  const options = render.options;
+  const bsp = 0.7 * options.stereoBond;
+  let a1 = a.addScaled(n, bsp);
+  let a2 = a.addScaled(n, -bsp);
+  let b1 = b.addScaled(n, bsp);
+  let b2 = b.addScaled(n, -bsp);
+  return draw.bondSingleStereoBold(
+    render.paper,
+    a1,
+    b1,
+    b2,
+    a2,
     options,
     isSnapping,
     getStereoBondColor(options, bond, struct),

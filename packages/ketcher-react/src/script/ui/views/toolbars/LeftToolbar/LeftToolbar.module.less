@@ -20,7 +20,7 @@
   .toolbar();
   .vertical-toolbar();
 
-  width: 41px;
+  width: 100px; // 调整宽度以适应更大的按钮尺寸
   margin-top: 12px;
   margin-left: 6px;
   padding-right: 5px;
@@ -56,12 +56,45 @@
 
   button {
     margin: 2px;
-    width: 28px;
-    height: 28px;
+    width: 36px;
+    height: 36px;
 
-    & > svg {
-      top: 3px;
-      left: 3px;
+    &>svg {
+      top: 2px;
+      left: 2px;
+      width: 32px;
+      height: 32px;
     }
   }
+}
+
+// 两列网格布局样式
+.twoColumnGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  background-color: @color-background-primary;
+  border-radius: 4px;
+  box-shadow: 0 2px 5px @color-select-box-shadow;
+
+  button {
+    margin: 2px;
+    width: 36px;
+    height: 36px;
+
+    &>svg {
+      top: 2px;
+      left: 2px;
+      width: 32px;
+      height: 32px;
+    }
+  }
+}
+
+// 空单元格样式
+.emptyCell {
+  margin: 2px;
+  width: 36px;
+  height: 36px;
 }

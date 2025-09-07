@@ -10,6 +10,7 @@ const rGroupOptions: ToolbarItem[] = makeItems([
 ]);
 
 const shapeOptions: ToolbarItem[] = makeItems([
+  'shape-circle',
   'shape-ellipse',
   'shape-rectangle',
   'shape-line',

@@ -21,6 +21,7 @@ import {
 } from 'domain/entities/BaseMicromoleculeEntity';
 
 export enum SimpleObjectMode {
+  circle = 'circle',
   ellipse = 'ellipse',
   rectangle = 'rectangle',
   line = 'line',

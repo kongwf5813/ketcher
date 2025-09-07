@@ -90,6 +90,15 @@ function ellipse(paper: RaphaelPaper, points: [Vec2, Vec2]) {
   );
 }
 
+function circle(paper: RaphaelPaper, points: [Vec2, Vec2]) {
+  const rad = Vec2.diff(points[1], points[0]);
+  const r = Math.min(Math.abs(rad.x / 2), Math.abs(rad.y / 2));
+  const cx = points[0].x + rad.x / 2;
+  const cy = points[0].y + rad.y / 2;
+
+  return paper.ellipse(cx, cy, r, r);
+}
+
 function polyline(paper: RaphaelPaper, points: Vec2[]) {
   const path = ['M', points[0].x, points[0].y];
   for (let i = 1; i < points.length; i++)
@@ -1734,6 +1743,7 @@ export default {
   selectionRectangle,
   selectionPolygon,
   selectionLine,
+  circle,
   ellipse,
   rectangle,
   rectangleArrowHighlightAndSelection,

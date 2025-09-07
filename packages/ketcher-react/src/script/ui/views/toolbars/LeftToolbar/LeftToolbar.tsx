@@ -78,13 +78,18 @@ const LeftToolbar = (props: Props) => {
 
   const status = rest.status;
 
-  type GroupItem = ItemProps;
+  type GridItemProps = ItemProps & {
+    row: number;
+    col: number;
+  };
 
-  const Group: FC<{ items?: GroupItem[]; className?: string }> = ({
+  // 创建一个网格布局的组件
+  const GridGroup: FC<{ items?: GridItemProps[]; className?: string }> = ({
     items,
     className,
   }) => {
-    const visibleItems: GroupItem[] = [];
+    // 过滤可见的项目
+    const visibleItems: GridItemProps[] = [];
     if (items) {
       items.forEach((item) => {
         let visible = true;
@@ -97,30 +102,66 @@ const LeftToolbar = (props: Props) => {
       });
     }
 
-    return visibleItems.length ? (
-      <div className={clsx(classes.group, className)}>
-        {visibleItems.map((item) => {
+    // 计算网格的最大行和列
+    const maxRow = visibleItems.reduce(
+      (max, item) => Math.max(max, item.row),
+      0,
+    );
+    const maxCol = visibleItems.reduce(
+      (max, item) => Math.max(max, item.col),
+      0,
+    );
+
+    // 创建网格单元格
+    const gridCells: React.ReactNode[] = [];
+    for (let row = 0; row <= maxRow; row++) {
+      for (let col = 0; col <= maxCol; col++) {
+        // 查找当前单元格的项目
+        const item = visibleItems.find((i) => i.row === row && i.col === col);
+        if (item) {
+          // 渲染工具按钮
           switch (item.id) {
             case 'bond-common':
-              return <Bond {...rest} height={height} key={item.id} />;
+              gridCells.push(
+                <Bond {...rest} height={height} key={`${row}-${col}`} />,
+              );
+              break;
             case 'rgroup':
-              return <RGroup {...rest} key={item.id} />;
+              gridCells.push(<RGroup {...rest} key={`${row}-${col}`} />);
+              break;
             case 'shapes':
-              return <Shape {...rest} key={item.id} />;
+              gridCells.push(<Shape {...rest} key={`${row}-${col}`} />);
+              break;
             case 'bonds':
-              return (
+              gridCells.push(
                 <Item
                   id={item.id}
                   options={item.options}
-                  key={item.id}
+                  key={`${row}-${col}`}
                   dataTestId="bonds"
-                />
+                />,
               );
+              break;
             default:
-              return <Item id={item.id} options={item.options} key={item.id} />;
+              gridCells.push(
+                <Item
+                  id={item.id}
+                  options={item.options}
+                  key={`${row}-${col}`}
+                />,
+              );
           }
-        })}
-      </div>
+        } else {
+          // 渲染空单元格
+          gridCells.push(
+            <div className={classes.emptyCell} key={`${row}-${col}`} />,
+          );
+        }
+      }
+    }
+
+    return visibleItems.length ? (
+      <div className={clsx(classes.twoColumnGrid, className)}>{gridCells}</div>
     ) : null;
   };
 
@@ -136,63 +177,57 @@ const LeftToolbar = (props: Props) => {
         data-testid="left-toolbar-buttons"
       >
         <div className={classes.listener} ref={startRef}>
-          <Group
-            className={classes.groupItem}
+          <GridGroup
             items={[
-              { id: 'hand' },
-              { id: 'select', options: selectOptions },
-              { id: 'erase' },
+              // 第一列
+              { id: 'hand', row: 1, col: 1 },
+              { id: 'select-rectangle', row: 0, col: 0 },
+              { id: 'select-lasso', row: 0, col: 1 },
+              { id: 'erase', row: 1, col: 0 },
+              { id: 'bond-single', row: 2, col: 0 },
+              { id: 'bond-double', row: 2, col: 1 },
+              { id: 'bond-triple', row: 3, col: 0 },
+              { id: 'bond-aromatic', row: 3, col: 1 },
+              { id: 'bond-up', row: 4, col: 0 },
+              { id: 'bond-down', row: 4, col: 1 },
+              { id: 'bond-any', row: 5, col: 0 },
+              { id: 'bond-singlebold', row: 8, col: 0 },
+              {
+                id: 'bonds',
+                options: [
+                  ...bondCommon,
+                  ...bondQuery,
+                  ...bondSpecial,
+                  ...bondStereo,
+                ],
+                row: 5,
+                col: 1,
+              },
+              { id: 'chain', row: 6, col: 0 },
+              { id: 'text', row: 6, col: 1 },
+              { id: 'shapes', options: shapeOptions, row: 7, col: 0 },
+              { id: 'arrows', options: arrowsOptions, row: 7, col: 1 },
+              { id: 'sgroup', row: 8, col: 1 },
+
+              // { id: 'enhanced-stereo', row: 3, col: 1 },
+              { id: 'charge-plus', row: 9, col: 0 },
+              { id: 'charge-minus', row: 9, col: 1 },
+              { id: 'reaction-plus', row: 10, col: 0 },
+              { id: 'rgroup', options: rGroupOptions, row: 10, col: 1 },
+              {
+                id: 'reaction-mapping-tools',
+                options: mappingOptions,
+                row: 11,
+                col: 0,
+              },
+              { id: IMAGE_KEY, row: 11, col: 1 },
             ]}
           />
         </div>
 
-        <Group
-          className={classes.groupItem}
-          items={[
-            {
-              id: 'bonds',
-              options: [
-                ...bondCommon,
-                ...bondQuery,
-                ...bondSpecial,
-                ...bondStereo,
-              ],
-            },
-            { id: 'chain' },
-            { id: 'enhanced-stereo' },
-            { id: 'charge-plus' },
-            { id: 'charge-minus' },
-          ]}
-        />
-        <div className={classes.listener} ref={sizeRef}>
-          <Group
-            className={classes.groupItem}
-            items={[{ id: 'sgroup' }, { id: 'rgroup', options: rGroupOptions }]}
-          />
-        </div>
-
-        <Group
-          className={classes.groupItem}
-          items={[
-            { id: 'reaction-plus' },
-            { id: 'arrows', options: arrowsOptions },
-            {
-              id: 'reaction-mapping-tools',
-              options: mappingOptions,
-            },
-          ]}
-        />
-
-        <div ref={endRef}>
-          <Group
-            className={classes.groupItem}
-            items={[
-              { id: 'shapes', options: shapeOptions },
-              { id: 'text' },
-              { id: IMAGE_KEY },
-            ]}
-          />
-        </div>
+        {/* 保留sizeRef和endRef用于滚动功能 */}
+        <div className={classes.listener} ref={sizeRef}></div>
+        <div ref={endRef}></div>
       </div>
       {height && scrollRef?.current?.scrollHeight > height && (
         <ArrowScroll

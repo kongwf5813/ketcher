@@ -68,6 +68,7 @@ export type ButtonName =
   | 'rgroup-attpoints'
   // shape group
   | 'shape'
+  | 'shape-circle'
   | 'shape-ellipse'
   | 'shape-rectangle'
   | 'shape-line'

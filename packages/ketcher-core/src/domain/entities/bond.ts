@@ -65,6 +65,7 @@ export class Bond extends BaseMicromoleculeEntity {
       EITHER: 4,
       DOWN: 6,
       CIS_TRANS: 3,
+      BOLD: 7,
     },
 
     TOPOLOGY: {

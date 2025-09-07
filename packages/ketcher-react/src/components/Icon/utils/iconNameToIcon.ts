@@ -33,6 +33,7 @@ import BondSingleIcon from '../../../assets/icons/files/bond-single.svg';
 import BondTripleIcon from '../../../assets/icons/files/bond-triple.svg';
 import BondUpIcon from '../../../assets/icons/files/bond-up.svg';
 import BondUpdownIcon from '../../../assets/icons/files/bond-updown.svg';
+import BondBoldIcon from '../../../assets/icons/files/bond-bold.svg';
 import CapitalTIcon from '../../../assets/icons/files/capital-t.svg';
 import ChainIcon from '../../../assets/icons/files/chain.svg';
 import ChargeMinusIcon from '../../../assets/icons/files/charge-minus.svg';
@@ -110,6 +111,7 @@ import SelectRectangleIcon from '../../../assets/icons/files/select-rectangle.sv
 import SettingsIcon from '../../../assets/icons/files/settings.svg';
 import SgroupIcon from '../../../assets/icons/files/sgroup.svg';
 import ShapeEllipseIcon from '../../../assets/icons/files/shape-ellipse.svg';
+import ShapeCircleIcon from '../../../assets/icons/files/shape-ellipse.svg';
 import ShapeLineIcon from '../../../assets/icons/files/shape-line.svg';
 import ShapePolylineIcon from '../../../assets/icons/files/shape-polyline.svg';
 import ShapeRectangleIcon from '../../../assets/icons/files/shape-rectangle.svg';
@@ -301,6 +303,7 @@ export const iconNameToIcon = {
   'bond-triple': BondTripleIcon,
   'bond-up': BondUpIcon,
   'bond-updown': BondUpdownIcon,
+  'bond-singlebold': BondBoldIcon,
   'capital-t': CapitalTIcon,
   chain: ChainIcon,
   'charge-minus': ChargeMinusIcon,
@@ -415,6 +418,7 @@ export const iconNameToIcon = {
   'zoom-out': ZoomOutIcon,
   'zoom-reset': ZoomResetIcon,
   shapes: ShapeEllipseIcon,
+  'shape-circle': ShapeCircleIcon,
   'shape-ellipse': ShapeEllipseIcon,
   'shape-rectangle': ShapeRectangleIcon,
   'shape-polyline': ShapePolylineIcon,

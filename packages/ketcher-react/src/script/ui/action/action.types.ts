@@ -37,6 +37,7 @@ type ToolVariant =
   | 'bond-triple'
   | 'bond-up'
   | 'bond-updown'
+  | 'bond-singlebold'
   | 'copies'
   | 'copy-mol'
   | 'copy-ket'

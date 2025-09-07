@@ -82,6 +82,7 @@ type LeftToolbarItemVariant =
   | 'bond-up'
   | 'bond-down'
   | 'bond-updown'
+  | 'bond-singlebold'
   | 'bond-crossed'
   | 'bond-query'
   | 'bond-special'
@@ -133,6 +134,7 @@ type LeftToolbarItemVariant =
   | 'rgroup-attpoints'
   // shape group
   | 'shapes'
+  | 'shape-circle'
   | 'shape-ellipse'
   | 'shape-rectangle'
   | 'shape-line'

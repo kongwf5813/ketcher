@@ -380,6 +380,14 @@ const bondCaptionMap = {
     type: Bond.PATTERN.TYPE.DATIVE,
     stereo: Bond.PATTERN.STEREO.NONE,
   },
+  singlebold: {
+    type: Bond.PATTERN.TYPE.SINGLE,
+    stereo: Bond.PATTERN.STEREO.BOLD,
+  },
+  doublebold: {
+    type: Bond.PATTERN.TYPE.DOUBLE,
+    stereo: Bond.PATTERN.STEREO.BOLD,
+  },
 };
 
 export function toBondType(caption) {

@@ -313,6 +313,11 @@ const toolActions = {
   shapes: {
     hidden: (options) => isHidden(options, 'shapes'),
   },
+  'shape-circle': {
+    title: 'Shape Circle',
+    action: { tool: 'simpleobject', opts: SimpleObjectMode.circle },
+    hidden: (options) => isHidden(options, 'shape-circle'),
+  },
   'shape-ellipse': {
     title: 'Shape Ellipse',
     action: { tool: 'simpleobject', opts: SimpleObjectMode.ellipse },

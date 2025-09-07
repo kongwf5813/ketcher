@@ -20,24 +20,23 @@ import { css } from '@emotion/react';
 
 const TopToolbarIconStyles = css`
   border-radius: 4px;
-  padding: 2px;
-  width: 28px;
-  height: 28px;
-
-  @media only screen {
-    @container (min-width: 1024px) {
-      height: 32px;
-      width: 32px;
-      padding: 4px;
-    }
-  }
-  @media only screen {
-    @container (min-width: 1920px) {
-      height: 40px;
-      width: 40px;
-      padding: 5px;
-    }
-  }
+  padding: 4px;
+  width: 40px;
+  height: 40px;
+  // @media only screen {
+  //   @container (min-width: 1024px) {
+  //     height: 40px;
+  //     width: 40px;
+  //     padding: 4px;
+  //   }
+  // }
+  // @media only screen {
+  //   @container (min-width: 1920px) {
+  //     height: 40px;
+  //     width: 40px;
+  //     padding: 5px;
+  //   }
+  // }
 `;
 
 export const TopToolbarIconButton = styled(IconButton)`

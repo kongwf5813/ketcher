@@ -28,6 +28,7 @@ const bondStereo: ToolbarItem[] = makeItems([
   'bond-down',
   'bond-updown',
   'bond-crossed',
+  'bond-singlebold',
 ]);
 const bondQuery: ToolbarItem[] = makeItems([
   'bond-any',

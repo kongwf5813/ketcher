@@ -58,6 +58,7 @@ class ReSimpleObject extends ReObject {
     let dist: number;
 
     switch (mode) {
+      case SimpleObjectMode.circle:
       case SimpleObjectMode.ellipse: {
         const rad = Vec2.diff(pos[1], pos[0]);
         const rx = rad.x / 2;
@@ -154,6 +155,7 @@ class ReSimpleObject extends ReObject {
   getReferencePoints(onlyOnObject = false): Array<Vec2> {
     const refPoints: Array<Vec2> = [];
     switch (this.item.mode) {
+      case SimpleObjectMode.circle:
       case SimpleObjectMode.ellipse:
       case SimpleObjectMode.rectangle: {
         const p0: Vec2 = new Vec2(
@@ -212,6 +214,7 @@ class ReSimpleObject extends ReObject {
     // TODO: It seems that inheritance will be the better approach here
     const lineOffset = scaleFactor / 8;
     switch (this.item.mode) {
+      case SimpleObjectMode.circle:
       case SimpleObjectMode.ellipse: {
         const rad = Vec2.diff(point[1], point[0]);
         const rx = rad.x / 2;
@@ -421,6 +424,10 @@ class ReSimpleObject extends ReObject {
 function generatePath(mode: SimpleObjectMode, paper, pos: [Vec2, Vec2]): any {
   let path: any;
   switch (mode) {
+    case SimpleObjectMode.circle: {
+      path = draw.circle(paper, pos);
+      break;
+    }
     case SimpleObjectMode.ellipse: {
       path = draw.ellipse(paper, pos);
       break;
