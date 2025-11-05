@@ -155,7 +155,24 @@ class ReSimpleObject extends ReObject {
   getReferencePoints(onlyOnObject = false): Array<Vec2> {
     const refPoints: Array<Vec2> = [];
     switch (this.item.mode) {
-      case SimpleObjectMode.circle:
+      case SimpleObjectMode.circle: {
+        // 特殊处理圆形，确保使用正确的圆心和半径
+        const rad = Vec2.diff(this.item.pos[1], this.item.pos[0]);
+        const radius = Math.max(Math.abs(rad.x), Math.abs(rad.y)) / 2;
+        const center = new Vec2(
+          (this.item.pos[0].x + this.item.pos[1].x) / 2,
+          (this.item.pos[0].y + this.item.pos[1].y) / 2,
+        );
+
+        // 添加圆形的四个象限点作为参考点
+        refPoints.push(
+          new Vec2(center.x, center.y - radius),
+          new Vec2(center.x + radius, center.y),
+          new Vec2(center.x, center.y + radius),
+          new Vec2(center.x - radius, center.y),
+        );
+        break;
+      }
       case SimpleObjectMode.ellipse:
       case SimpleObjectMode.rectangle: {
         const p0: Vec2 = new Vec2(
@@ -214,7 +231,52 @@ class ReSimpleObject extends ReObject {
     // TODO: It seems that inheritance will be the better approach here
     const lineOffset = scaleFactor / 8;
     switch (this.item.mode) {
-      case SimpleObjectMode.circle:
+      case SimpleObjectMode.circle: {
+        // 特殊处理圆形，确保使用统一的半径
+        const rad = Vec2.diff(point[1], point[0]);
+        const radius = Math.max(Math.abs(rad.x), Math.abs(rad.y)) / 2;
+        const centerX = tfx((point[0].x + point[1].x) / 2);
+        const centerY = tfx((point[0].y + point[1].y) / 2);
+
+        // 外边框
+        const outerBorderCircle = render.paper.ellipse(
+          centerX,
+          centerY,
+          tfx(radius + lineOffset),
+          tfx(radius + lineOffset),
+        );
+        paths.push({
+          path: this.getFigureHoverPath(outerBorderCircle, render),
+          stylesApplied: true,
+        });
+
+        // 填充区域
+        const fillCircle = render.paper.ellipse(
+          centerX,
+          centerY,
+          tfx(radius),
+          tfx(radius),
+        );
+        paths.push({
+          path: this.getFigureHoverPath(fillCircle, render, false),
+          stylesApplied: true,
+        });
+
+        // 内边框
+        if (radius - scaleFactor / 8 > 0) {
+          const innerBorderCircle = render.paper.ellipse(
+            centerX,
+            centerY,
+            tfx(radius - lineOffset),
+            tfx(radius - lineOffset),
+          );
+          paths.push({
+            path: this.getFigureHoverPath(innerBorderCircle, render),
+            stylesApplied: true,
+          });
+        }
+        break;
+      }
       case SimpleObjectMode.ellipse: {
         const rad = Vec2.diff(point[1], point[0]);
         const rx = rad.x / 2;
@@ -388,8 +450,8 @@ class ReSimpleObject extends ReObject {
       const scaledRP = Scale.modelToCanvas(rp, restruct.render.options);
       this.selectionPointsSet.push(
         restruct.render.paper
-          .circle(scaledRP.x, scaledRP.y, scaleFactor / 8)
-          .attr({ fill: 'black' }),
+          .circle(scaledRP.x, scaledRP.y, scaleFactor / 2)
+          .attr(restruct.render.options.controlPointStyle),
       );
     });
     restruct.addReObjectPath(

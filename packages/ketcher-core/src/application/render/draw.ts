@@ -92,7 +92,7 @@ function ellipse(paper: RaphaelPaper, points: [Vec2, Vec2]) {
 
 function circle(paper: RaphaelPaper, points: [Vec2, Vec2]) {
   const rad = Vec2.diff(points[1], points[0]);
-  const r = Math.min(Math.abs(rad.x / 2), Math.abs(rad.y / 2));
+  const r = Math.max(Math.abs(rad.x / 2), Math.abs(rad.y / 2));
   const cx = points[0].x + rad.x / 2;
   const cy = points[0].y + rad.y / 2;
 
@@ -266,7 +266,7 @@ function arrow(
       );
     }
     case RxnArrowMode.EllipticalArcFilledBow: {
-      return arrowEllipticalArcFilledBow(
+      return arrowEllipticalArcFilledBowV2(
         paper,
         item,
         length,
@@ -307,39 +307,83 @@ function arrow(
     }
   }
 }
-
-function arrowEllipticalArcFilledBow(
+function arrowEllipticalArcFilledBowV2(
   paper: RaphaelPaper,
-  { pos: [start], height }: ArrowItem,
-  arrowLength: number,
+  { pos: [start, end], height }: ArrowItem,
+  arrowLength: number, // 可忽略
   arrowAngle: number,
   options: RenderOptions,
   shouldApplySnappingStyle: boolean,
 ) {
-  const direction = height >= 0 ? 1 : -1;
-  const { arrowHeadLength, arrowHeadWidth, arrowHeadAttr } =
-    getArrowHeadDimensions(options);
+  const { arrowHeadLength, arrowHeadWidth } = getArrowHeadDimensions(options);
 
-  const length = direction * arrowHeadLength;
-  const width = direction * arrowHeadWidth;
-  const attr = direction * arrowHeadAttr;
+  // 弦向量
+  const dx = end.x - start.x;
+  const dy = end.y - start.y;
+  const L = Math.hypot(dx, dy);
+  if (L < 1e-6) return;
 
-  const endX = start.x + arrowLength;
-  const path =
-    `M${tfx(start.x)},${tfx(start.y)}` +
-    `A${arrowLength / 2},${height},${0},${0},${direction > 0 ? 1 : 0},${tfx(
-      endX,
-    )},${tfx(start.y)}` +
-    `L${tfx(endX - width)},${tfx(start.y - length)}` +
-    `l${tfx(width)},${tfx(attr)}` +
-    `l${tfx(width)},${tfx(-attr)}` +
-    `l${tfx(-width)},${length}`;
+  // 弦中点
+  const mx = (start.x + end.x) / 2;
+  const my = (start.y + end.y) / 2;
 
-  const transformedPath = svgPath(path)
-    .rotate(arrowAngle, start.x, start.y)
-    .toString();
+  // 法向量 (垂直弦)
+  const nx = -dy / L;
+  const ny = dx / L;
 
-  return paper.path(transformedPath).attr({
+  // 圆心
+  const cx = mx + nx * height;
+  const cy = my + ny * height;
+
+  // 半径
+  const r = (L * L) / (8 * Math.abs(height)) + Math.abs(height) / 2;
+
+  const largeArcFlag = r >= height ? 1 : 0;
+  // 弧方向
+  const sweepFlag = height >= 0 ? 1 : 0;
+
+  // 1️⃣ 弧线路径（开口）
+  const pathArc = `M${tfx(start.x)},${tfx(start.y)}A${tfx(r)},${tfx(
+    r,
+  )},0,${largeArcFlag},${sweepFlag},${tfx(end.x)},${tfx(end.y)}`;
+
+  // 2️⃣ 终点切线方向
+  // 切线方向向量 = (- (end.y - center.y), end.x - center.x) 或者反向
+  let tx = -(end.y - cy);
+  let ty = end.x - cx;
+  const tLen = Math.hypot(tx, ty);
+  tx /= tLen;
+  ty /= tLen;
+
+  // 如果弧在下方，调整切线方向
+  if (height < 0) {
+    tx = -tx;
+    ty = -ty;
+  }
+
+  // 3️⃣ 箭头尾基点
+  const baseX = end.x - tx * arrowHeadLength;
+  const baseY = end.y - ty * arrowHeadLength;
+
+  // 4️⃣ 箭头两翼（沿切线二分）
+  const left = {
+    x: baseX + (arrowHeadWidth / 2) * -ty,
+    y: baseY + (arrowHeadWidth / 2) * tx,
+  };
+  const right = {
+    x: baseX - (arrowHeadWidth / 2) * -ty,
+    y: baseY - (arrowHeadWidth / 2) * tx,
+  };
+
+  const arrowHeadPath = `M${tfx(left.x)},${tfx(left.y)}L${tfx(end.x)},${tfx(
+    end.y,
+  )}L${tfx(right.x)},${tfx(right.y)}Z`;
+
+  // 5️⃣ 合并弧线和箭头
+  const fullPath = pathArc + arrowHeadPath;
+
+  // ===== 7. 绘制 =====
+  return paper.path(fullPath).attr({
     ...options.lineattr,
     ...(shouldApplySnappingStyle && {
       stroke: options.arrowSnappingStyle.stroke,

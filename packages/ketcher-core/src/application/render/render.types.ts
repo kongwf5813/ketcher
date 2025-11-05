@@ -77,6 +77,7 @@ export type RenderOptions = {
   lineattr: RenderOptionStyles;
   multitailArrow: RenderOptionStyles;
   arrowSnappingStyle: RenderOptionStyles;
+  controlPointStyle: RenderOptionStyles;
   bondSnappingStyle: RenderOptionStyles;
   selectionStyle: RenderOptionStyles;
   hoverStyle: RenderOptionStyles;

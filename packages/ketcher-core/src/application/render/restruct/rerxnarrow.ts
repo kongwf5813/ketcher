@@ -135,7 +135,7 @@ class ReRxnArrow extends ReObject {
       selectionSet.push(
         restruct.render.paper
           .circle(scaledRP.x, scaledRP.y, scaleFactor / 8)
-          .attr({ fill: 'black' }),
+          .attr(restruct.render.options.controlPointStyle),
       );
     });
 

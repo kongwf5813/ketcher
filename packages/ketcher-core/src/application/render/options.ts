@@ -86,6 +86,11 @@ function defaultOptions(renderOptions: RenderOptions): RenderOptions {
       fill: '#365CFF',
       stroke: '#365CFF',
     },
+    controlPointStyle: {
+      fill: 'none',
+      stroke: '#365CFF',
+      'stroke-width': (0.6 * scaleFactorMicro) / 20,
+    },
     bondSnappingStyle: {
       fill: '#365CFF',
       stroke: '#365CFF',
@@ -97,7 +102,7 @@ function defaultOptions(renderOptions: RenderOptions): RenderOptions {
       stroke: '#57FF8F',
     },
     hoverStyle: {
-      stroke: '#0097A8',
+      stroke: '#57FF8F',
       fill: '#CCFFDD',
       'stroke-width': (0.6 * scaleFactorMicro) / 20,
     },
