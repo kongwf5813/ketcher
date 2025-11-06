@@ -171,6 +171,15 @@ class ReSimpleObject extends ReObject {
           new Vec2(center.x, center.y + radius),
           new Vec2(center.x - radius, center.y),
         );
+
+        if (!onlyOnObject) {
+          refPoints.push(
+            new Vec2(center.x - radius, center.y - radius),
+            new Vec2(center.x - radius, center.y + radius),
+            new Vec2(center.x + radius, center.y - radius),
+            new Vec2(center.x + radius, center.y + radius),
+          );
+        }
         break;
       }
       case SimpleObjectMode.ellipse:

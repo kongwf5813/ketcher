@@ -338,7 +338,7 @@ function arrowEllipticalArcFilledBowV2(
   // 半径
   const r = (L * L) / (8 * Math.abs(height)) + Math.abs(height) / 2;
 
-  const largeArcFlag = r >= height ? 1 : 0;
+  const largeArcFlag = r >= Math.abs(height) ? 0 : 1;
   // 弧方向
   const sweepFlag = height >= 0 ? 1 : 0;
 
@@ -374,6 +374,15 @@ function arrowEllipticalArcFilledBowV2(
     x: baseX - (arrowHeadWidth / 2) * -ty,
     y: baseY - (arrowHeadWidth / 2) * tx,
   };
+
+  console.log(
+    'arrowHeadLength,tx, ty,arrowHeadWidth  ',
+    arrowHeadLength,
+    tx,
+    ty,
+    arrowHeadWidth,
+  );
+  console.log('left, right, end ', left, right, end);
 
   const arrowHeadPath = `M${tfx(left.x)},${tfx(left.y)}L${tfx(end.x)},${tfx(
     end.y,
