@@ -119,6 +119,12 @@ const mapDispatchToProps = (dispatch: Dispatch) => {
     onHelp: () => dispatchAction('help'),
     onAbout: () => dispatchAction('about'),
     onToggleExplicitHydrogens: () => dispatchAction('explicit-hydrogens'),
+    onAlignLeft: () => dispatchAction('align-left'),
+    onAlignCenter: () => dispatchAction('align-center-x'),
+    onAlignRight: () => dispatchAction('align-right'),
+    onAlignTop: () => dispatchAction('align-top'),
+    onAlignMiddle: () => dispatchAction('align-center-y'),
+    onAlignBottom: () => dispatchAction('align-bottom'),
   };
 };
 

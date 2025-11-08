@@ -39,6 +39,7 @@ import TextTool from './text';
 import { ToolConstructorInterface } from './Tool';
 import { ImageTool } from './image';
 import { SelectCommonTool } from './select';
+import AlignTool from './align';
 
 export const toolsMap: Record<string, ToolConstructorInterface> = {
   hand: HandTool,
@@ -64,4 +65,5 @@ export const toolsMap: Record<string, ToolConstructorInterface> = {
   simpleobject: SimpleObjectTool,
   text: TextTool,
   [IMAGE_KEY]: ImageTool,
+  align: AlignTool,
 };

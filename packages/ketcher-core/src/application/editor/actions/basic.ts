@@ -14,11 +14,18 @@
  * limitations under the License.
  ***************************************************************************/
 
-import { AlignDescriptors, CanvasLoad } from '../operations';
+import {
+  AlignDescriptors,
+  CanvasLoad,
+  AlignObjects,
+  AlignType,
+} from '../operations';
 
 import { Action } from './action';
 import { Struct } from 'domain/entities';
 import { ReStruct } from 'application/render';
+
+import { EditorSelection } from '../../editor/editor.types';
 
 /** Get action applied {@link struct} to {@link restruct}. */
 export function fromNewCanvas(restruct: ReStruct, struct: Struct) {
@@ -31,5 +38,20 @@ export function fromNewCanvas(restruct: ReStruct, struct: Struct) {
 export function fromDescriptorsAlign(restruct) {
   const action = new Action();
   action.addOp(new AlignDescriptors());
+  return action.perform(restruct);
+}
+
+/**
+ * 创建一个对齐选中对象的Action
+ * @param selection - 选中的对象
+ * @param alignType - 对齐类型
+ */
+export function fromAlignSelectedObjects(
+  restruct: ReStruct,
+  selection: EditorSelection,
+  alignType: AlignType,
+): Action {
+  const action = new Action();
+  action.addOp(new AlignObjects(alignType, selection));
   return action.perform(restruct);
 }

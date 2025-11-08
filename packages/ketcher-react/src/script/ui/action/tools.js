@@ -22,12 +22,44 @@ import {
   MULTITAIL_ARROW_TOOL_NAME,
 } from 'ketcher-core';
 
+import { hasSelection } from './index';
+
 import { bond as bondSchema } from '../data/schema/struct-schema';
 import isHidden from './isHidden';
 import { toBondType } from '../data/convert/structconv';
 import { isFlipDisabled } from './flips';
 
 const toolActions = {
+  'align-left': {
+    title: 'Align Left',
+    action: { tool: 'align', alignType: 'left' },
+    disabled: (editor) => !hasSelection(editor),
+  },
+  'align-right': {
+    title: 'Align Right',
+    action: { tool: 'align', alignType: 'right' },
+    disabled: (editor) => !hasSelection(editor),
+  },
+  'align-top': {
+    title: 'Align Top',
+    action: { tool: 'align', alignType: 'top' },
+    disabled: (editor) => !hasSelection(editor),
+  },
+  'align-bottom': {
+    title: 'Align Bottom',
+    action: { tool: 'align', alignType: 'bottom' },
+    disabled: (editor) => !hasSelection(editor),
+  },
+  'align-center-x': {
+    title: 'Align Center (Horizontal)',
+    action: { tool: 'align', alignType: 'center-x' },
+    disabled: (editor) => !hasSelection(editor),
+  },
+  'align-center-y': {
+    title: 'Align Center (Vertical)',
+    action: { tool: 'align', alignType: 'center-y' },
+    disabled: (editor) => !hasSelection(editor),
+  },
   hand: {
     title: 'Hand tool',
     enabledInViewOnly: true,

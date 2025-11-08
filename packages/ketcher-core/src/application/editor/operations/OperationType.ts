@@ -21,6 +21,7 @@ export const OperationType = Object.freeze({
   ATOM_MOVE: 'Move atom',
   CALC_IMPLICIT_H: 'Calculate implicit hydrogen',
   BOND_ADD: 'Add bond',
+  ALIGN_OBJECTS: 'Align selected objects',
   BOND_DELETE: 'Delete bond',
   BOND_ATTR: 'Set bond attribute',
   BOND_MOVE: 'Move bond',

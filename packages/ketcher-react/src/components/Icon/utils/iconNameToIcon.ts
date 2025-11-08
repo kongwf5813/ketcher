@@ -52,6 +52,12 @@ import DearomIcon from '../../../assets/icons/files/dearom.svg';
 import DeleteIcon from '../../../assets/icons/files/delete.svg';
 import DropdownIcon from '../../../assets/icons/files/dropdown.svg';
 import EnhancedStereoIcon from '../../../assets/icons/files/enhanced-stereo.svg';
+import AlignLeftIcon from '../../../assets/icons/files/align-left.svg';
+import AlignRightIcon from '../../../assets/icons/files/align-right.svg';
+import AlignTopIcon from '../../../assets/icons/files/align-top.svg';
+import AlignBottomIcon from '../../../assets/icons/files/align-bottom.svg';
+import AlignCenterXIcon from '../../../assets/icons/files/align-center-x.svg';
+import AlignCenterYIcon from '../../../assets/icons/files/align-center-y.svg';
 import EditIcon from '../../../assets/icons/files/edit.svg';
 import ElementsGroupIcon from '../../../assets/icons/files/elements-group.svg';
 import EraseIcon from '../../../assets/icons/files/erase.svg';
@@ -413,6 +419,12 @@ export const iconNameToIcon = {
   'text-superscript': TextSuperscript,
   'transform-flip-h': TransformFlipHIcon,
   'transform-flip-v': TransformFlipVIcon,
+  'align-left': AlignLeftIcon,
+  'align-right': AlignRightIcon,
+  'align-top': AlignTopIcon,
+  'align-bottom': AlignBottomIcon,
+  'align-center-x': AlignCenterXIcon,
+  'align-center-y': AlignCenterYIcon,
   undo: UndoIcon,
   'zoom-in': ZoomInIcon,
   'zoom-out': ZoomOutIcon,

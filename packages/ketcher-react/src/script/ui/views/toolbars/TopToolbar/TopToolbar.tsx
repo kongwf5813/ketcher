@@ -27,6 +27,7 @@ import { ExternalFuncControls } from './ExternalFuncControls';
 import { Divider } from './Divider';
 import { TopToolbarIconButton } from './TopToolbarIconButton';
 import { CustomButtons } from './CustomButtons';
+import { AlignControls } from './AlignControls';
 import { ketcherProvider } from 'ketcher-core';
 import { useCallback, useMemo } from 'react';
 import { CustomButton } from '../../../../builders/ketcher/CustomButtons';
@@ -67,6 +68,12 @@ export interface PanelProps {
   onFullscreen: VoidFunction;
   onAbout: VoidFunction;
   onHelp: VoidFunction;
+  onAlignLeft: VoidFunction;
+  onAlignCenter: VoidFunction;
+  onAlignRight: VoidFunction;
+  onAlignTop: VoidFunction;
+  onAlignMiddle: VoidFunction;
+  onAlignBottom: VoidFunction;
   togglerComponent?: JSX.Element;
   customButtons: Array<CustomButton>;
 }
@@ -154,6 +161,12 @@ export const TopToolbar = ({
   onFullscreen,
   onAbout,
   onHelp,
+  onAlignLeft,
+  onAlignCenter,
+  onAlignRight,
+  onAlignTop,
+  onAlignMiddle,
+  onAlignBottom,
   togglerComponent,
   customButtons,
 }: PanelProps) => {
@@ -227,6 +240,18 @@ export const TopToolbar = ({
           hiddenButtons={hiddenButtons}
           shortcuts={shortcuts}
           indigoVerification={indigoVerification}
+          isCollapsed={isCollapsed}
+        />
+        <AlignControls
+          onAlignLeft={onAlignLeft}
+          onAlignCenter={onAlignCenter}
+          onAlignRight={onAlignRight}
+          onAlignTop={onAlignTop}
+          onAlignMiddle={onAlignMiddle}
+          onAlignBottom={onAlignBottom}
+          disabledButtons={disabledButtons}
+          hiddenButtons={hiddenButtons}
+          shortcuts={shortcuts}
           isCollapsed={isCollapsed}
         />
         <CustomButtons

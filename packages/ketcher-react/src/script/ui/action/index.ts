@@ -309,3 +309,4 @@ function hasSelection(editor) {
 }
 
 export default configWithNonViewOnlyActionsDisabled;
+export { hasSelection };
