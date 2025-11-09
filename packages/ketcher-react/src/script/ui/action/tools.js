@@ -32,32 +32,32 @@ import { isFlipDisabled } from './flips';
 const toolActions = {
   'align-left': {
     title: 'Align Left',
-    action: { tool: 'align', alignType: 'left' },
+    action: { tool: 'align', opts: 'left' },
     disabled: (editor) => !hasSelection(editor),
   },
   'align-right': {
     title: 'Align Right',
-    action: { tool: 'align', alignType: 'right' },
+    action: { tool: 'align', opts: 'right' },
     disabled: (editor) => !hasSelection(editor),
   },
   'align-top': {
     title: 'Align Top',
-    action: { tool: 'align', alignType: 'top' },
+    action: { tool: 'align', opts: 'top' },
     disabled: (editor) => !hasSelection(editor),
   },
   'align-bottom': {
     title: 'Align Bottom',
-    action: { tool: 'align', alignType: 'bottom' },
+    action: { tool: 'align', opts: 'bottom' },
     disabled: (editor) => !hasSelection(editor),
   },
   'align-center-x': {
     title: 'Align Center (Horizontal)',
-    action: { tool: 'align', alignType: 'center-x' },
+    action: { tool: 'align', opts: 'center-x' },
     disabled: (editor) => !hasSelection(editor),
   },
   'align-center-y': {
     title: 'Align Center (Vertical)',
-    action: { tool: 'align', alignType: 'center-y' },
+    action: { tool: 'align', opts: 'center-y' },
     disabled: (editor) => !hasSelection(editor),
   },
   hand: {

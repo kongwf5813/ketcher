@@ -8,9 +8,9 @@ class AlignTool implements Tool {
   private readonly alignType: AlignType;
   isNotActiveTool: boolean = true; // 设置为true，表示工具不保持激活状态
 
-  constructor(editor: Editor, alignType: AlignType) {
+  constructor(editor: Editor, opts: AlignType) {
     this.editor = editor;
-    this.alignType = alignType;
+    this.alignType = opts;
     // 在构造函数中直接执行对齐操作，符合其他工具的实现模式
     const selection = this.editor.selection();
 

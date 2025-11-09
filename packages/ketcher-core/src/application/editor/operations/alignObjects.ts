@@ -40,7 +40,6 @@ export class AlignObjects extends BaseOperation {
   }
 
   execute(restruct: ReStruct) {
-    debugger;
     const selectedObjects: Record<string, Map<number, any>> = {};
 
     // 为每种对象类型创建Map
@@ -79,6 +78,10 @@ export class AlignObjects extends BaseOperation {
     this.alignObjects(restruct, selectedObjects, alignmentPoint);
 
     return true;
+  }
+
+  invert() {
+    return new AlignObjects(this.alignType, this.selection);
   }
 
   private calculateBoundingBox(
@@ -167,73 +170,147 @@ export class AlignObjects extends BaseOperation {
     selectedObjects: Record<string, Map<number, any>>,
     alignmentPoint: Vec2,
   ) {
-    // 计算每个对象到对齐点的偏移量并移动它们
-    // 这里简化实现，实际需要根据不同类型对象进行调整
+    const struct = restruct.molecule;
+
+    // 根据对齐类型计算偏移量
+    const offset = this.calculateOffset(
+      restruct,
+      selectedObjects,
+      alignmentPoint,
+    );
+
+    if (!offset) return;
 
     // 处理原子
-    if (selectedObjects.atoms) {
-      const atomsArray = Array.from(selectedObjects.atoms.keys());
-      const atomPositions = atomsArray.map(
-        (id) => restruct.molecule.atoms.get(id)?.pp,
-      );
-      const atomsCenter = this.calculateCenter(
-        atomPositions.filter((p): p is Vec2 => !!p),
-      );
-      const offset = alignmentPoint.sub(atomsCenter);
-
-      atomsArray.forEach((id) => {
-        const atom = restruct.molecule.atoms.get(id);
-        if (!atom) {
-          return;
-        }
-        atom.pp = atom.pp.add(offset);
-        restruct.molecule.atoms.set(id, atom);
+    if (selectedObjects.atoms && selectedObjects.atoms.size > 0) {
+      // 移动原子
+      selectedObjects.atoms.forEach((atom) => {
+        atom.pp.x += offset.x;
+        atom.pp.y += offset.y;
       });
     }
 
-    // 处理反应箭头
+    // 移动反应箭头
     if (selectedObjects.rxnArrows) {
-      const arrowsArray = Array.from(selectedObjects.rxnArrows.keys());
-      arrowsArray.forEach((id) => {
-        const arrow = restruct.molecule.rxnArrows.get(id);
-        if (!arrow) {
-          return;
-        }
-        const arrowCenter = new Vec2(
-          (arrow.pos[0].x + arrow.pos[1].x) / 2,
-          (arrow.pos[0].y + arrow.pos[1].y) / 2,
-        );
-        const offset = alignmentPoint.sub(arrowCenter);
-
-        arrow.pos[0] = arrow.pos[0].add(offset);
-        arrow.pos[1] = arrow.pos[1].add(offset);
-        restruct.molecule.rxnArrows.set(id, arrow);
+      selectedObjects.rxnArrows.forEach((arrow) => {
+        arrow.pp[0].x += offset.x;
+        arrow.pp[0].y += offset.y;
+        arrow.pp[1].x += offset.x;
+        arrow.pp[1].y += offset.y;
       });
     }
 
-    // 处理文本
-    if (selectedObjects.texts) {
-      const textsArray = Array.from(selectedObjects.texts.keys());
-      textsArray.forEach((id) => {
-        const text = restruct.molecule.texts.get(id);
-        if (!text) {
-          return;
-        }
-        const textPos = text.position;
-        const offset = alignmentPoint.sub(textPos);
+    // 移动反应加号
+    if (selectedObjects.rxnPluses) {
+      selectedObjects.rxnPluses.forEach((plus) => {
+        plus.pp.x += offset.x;
+        plus.pp.y += offset.y;
+      });
+    }
 
-        text.position = text.position.add(offset);
-        restruct.molecule.texts.set(id, text);
+    // 移动文本
+    if (selectedObjects.texts) {
+      selectedObjects.texts.forEach((text) => {
+        // 对于文本对象，直接移动其位置
+        text.position.x += offset.x;
+        text.position.y += offset.y;
       });
     }
   }
 
-  private calculateCenter(positions: Vec2[]): Vec2 {
-    if (positions.length === 0) {
-      return new Vec2(0, 0);
+  private calculateOffset(
+    restruct: ReStruct,
+    selectedObjects: Record<string, Map<number, any>>,
+    alignmentPoint: Vec2,
+  ): Vec2 | null {
+    // 确定当前的参考点（根据对齐类型）
+    let currentReferencePoint: Vec2 | null = null;
+
+    // 收集所有选中对象的关键点
+    const keyPoints: Vec2[] = [];
+
+    // 收集原子位置
+    if (selectedObjects.atoms && selectedObjects.atoms.size > 0) {
+      selectedObjects.atoms.forEach((atom) => {
+        keyPoints.push(new Vec2(atom.pp.x, atom.pp.y));
+      });
     }
 
-    const sum = positions.reduce((acc, pos) => acc.add(pos), new Vec2(0, 0));
-    return sum.scaled(1 / positions.length);
+    // 收集反应箭头位置
+    if (selectedObjects.rxnArrows) {
+      selectedObjects.rxnArrows.forEach((arrow) => {
+        keyPoints.push(new Vec2(arrow.pp[0].x, arrow.pp[0].y));
+        keyPoints.push(new Vec2(arrow.pp[1].x, arrow.pp[1].y));
+      });
+    }
+
+    // 收集反应加号位置
+    if (selectedObjects.rxnPluses) {
+      selectedObjects.rxnPluses.forEach((plus) => {
+        keyPoints.push(new Vec2(plus.pp.x, plus.pp.y));
+      });
+    }
+
+    // 收集文本位置
+    if (selectedObjects.texts) {
+      selectedObjects.texts.forEach((text) => {
+        // 使用与calculateBoundingBox相同的方式获取文本位置
+        const box = text.getVBox();
+        // 使用文本框的中心点
+        keyPoints.push(
+          new Vec2((box.minX + box.maxX) / 2, (box.minY + box.maxY) / 2),
+        );
+      });
+    }
+
+    if (keyPoints.length === 0) return null;
+
+    // 根据对齐类型计算当前参考点
+    switch (this.alignType) {
+      case 'left':
+        currentReferencePoint = keyPoints.reduce((min, pos) =>
+          pos.x < min.x ? pos : min,
+        );
+        break;
+      case 'right':
+        currentReferencePoint = keyPoints.reduce((max, pos) =>
+          pos.x > max.x ? pos : max,
+        );
+        break;
+      case 'top':
+        currentReferencePoint = keyPoints.reduce((min, pos) =>
+          pos.y < min.y ? pos : min,
+        );
+        break;
+      case 'bottom':
+        currentReferencePoint = keyPoints.reduce((max, pos) =>
+          pos.y > max.y ? pos : max,
+        );
+        break;
+      case 'center-x':
+        // 计算所有点的平均Y坐标，保持对齐时的垂直位置
+        const avgY =
+          keyPoints.reduce((sum, p) => sum + p.y, 0) / keyPoints.length;
+        const minX = Math.min(...keyPoints.map((p) => p.x));
+        const maxX = Math.max(...keyPoints.map((p) => p.x));
+        currentReferencePoint = new Vec2((minX + maxX) / 2, avgY);
+        break;
+      case 'center-y':
+        // 计算所有点的平均X坐标，保持对齐时的水平位置
+        const avgX =
+          keyPoints.reduce((sum, p) => sum + p.x, 0) / keyPoints.length;
+        const minY = Math.min(...keyPoints.map((p) => p.y));
+        const maxY = Math.max(...keyPoints.map((p) => p.y));
+        currentReferencePoint = new Vec2(avgX, (minY + maxY) / 2);
+        break;
+    }
+
+    if (!currentReferencePoint) return null;
+
+    // 计算从当前参考点到目标对齐点的偏移量
+    return new Vec2(
+      alignmentPoint.x - currentReferencePoint.x,
+      alignmentPoint.y - currentReferencePoint.y,
+    );
   }
 }
